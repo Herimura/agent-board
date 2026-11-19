@@ -1,0 +1,56 @@
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_linux_x64_137.node'
+Require stack:
+- /home/hatch/workspace/agentid-claim-board/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- /home/hatch/workspace/agentid-claim-board/node_modules/ganache/dist/node/core.js
+- /home/hatch/workspace/agentid-claim-board/test/gate.test.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+Local ganache EVM on port 41965
+deployer = 0x6c22ECC24533E050Dcea8863868A7d37d15388d0
+holder   = 0x2AbF19A98aABe1c560d4202E076558e37771BB7f
+stranger = 0x08f776991Db49f6AdFCC317A87657B854F187759
+MockAgentId deployed at 0x17C8aE87D24b2b02F059a95E401f0843cC78b7e6
+AgentClaimBoard deployed at 0x902fEAd3963BfFd66479323a01A1Ae474Ed3994A
+  PASS  board.agentId == mock address
+  PASS  board.owner == deployer
+
+(a) non-holder claim must revert
+  PASS  isVerifiedAgent(stranger) == false
+        reverted as expected: non-holder claimBadge reverts — missing revert data
+  PASS  non-holder claimBadge reverts
+
+(b) after mock mint, claim succeeds; second claim reverts
+  PASS  isVerifiedAgent(holder) == true after mint
+  PASS  BadgeClaimed event emitted with index 1
+  PASS  hasBadge(holder) == true
+  PASS  badgeIndexOf(holder) == 1
+  PASS  totalClaimers == 1
+        reverted as expected: second claimBadge reverts — transaction execution reverted
+  PASS  second claimBadge reverts
+
+(c) post works for holder, reverts for non-holder
+  PASS  postCount == 1
+  PASS  getPost(0) author/text correct
+  PASS  getLatestPosts(5) returns the post newest-first
+        reverted as expected: non-holder postMessage reverts — missing revert data
+  PASS  non-holder postMessage reverts
+        reverted as expected: empty post reverts — missing revert data
+  PASS  empty post reverts
+        reverted as expected: 281-byte post reverts — missing revert data
+  PASS  281-byte post reverts
+
+(d) pause blocks claim + post; only owner can pause
+        reverted as expected: non-owner setPaused reverts — missing revert data
+  PASS  non-owner setPaused reverts
+  PASS  paused == true
+        reverted as expected: claim while paused reverts — missing revert data
+  PASS  claim while paused reverts
+        reverted as expected: post while paused reverts — missing revert data
+  PASS  post while paused reverts
+        unpause tx status=1, paused now = false
+  PASS  after unpause, holder2 claim succeeds (totalClaimers == 2)
+
+RESULT: 21 passed, 0 failed

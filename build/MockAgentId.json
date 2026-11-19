@@ -1,0 +1,97 @@
+{
+  "contractName": "MockAgentId",
+  "source": "MockAgentId.sol",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newBalance",
+          "type": "uint256"
+        }
+      ],
+      "name": "MockMinted",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner_",
+          "type": "address"
+        }
+      ],
+      "name": "balanceOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "mint",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "name",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "symbol",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalMinted",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600f57600080fd5b506103398061001f6000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c806306fdde031461005c5780636a6278421461009e57806370a08231146100b357806395d89b41146100d4578063a2309ff8146100f9575b600080fd5b6100886040518060400160405280600d81526020016c135bd8dac81059d95b9d081251609a1b81525081565b604051610095919061025e565b60405180910390f35b6100b16100ac3660046102ac565b610102565b005b6100c66100c13660046102ac565b6101ee565b604051908152602001610095565b610088604051806040016040528060068152602001654d4f434b414960d01b81525081565b6100c660015481565b6001600160a01b0381166101595760405162461bcd60e51b81526020600482015260196024820152784d6f636b4167656e7449643a207a65726f206164647265737360381b60448201526064015b60405180910390fd5b6001600160a01b03811660009081526020819052604081208054600192906101829084906102dc565b92505081905550600180600082825461019b91906102dc565b90915550506001600160a01b038116600081815260208181526040918290205491519182527f062e859bb55506f5082b4e2fd8a1f755d2a0c66c3da186a6b9b5de33f9b5e9db910160405180910390a250565b60006001600160a01b0382166102425760405162461bcd60e51b81526020600482015260196024820152784d6f636b4167656e7449643a207a65726f206164647265737360381b6044820152606401610150565b506001600160a01b031660009081526020819052604090205490565b602081526000825180602084015260005b8181101561028c576020818601810151604086840101520161026f565b506000604082850101526040601f19601f83011684010191505092915050565b6000602082840312156102be57600080fd5b81356001600160a01b03811681146102d557600080fd5b9392505050565b808201808211156102fd57634e487b7160e01b600052601160045260246000fd5b9291505056fea26469706673582212200aabe29e79f6bede8417cf87ed1d1709eb5626dddb7bcaad2aa57b7b34d1c53464736f6c63430008260033"
+}
